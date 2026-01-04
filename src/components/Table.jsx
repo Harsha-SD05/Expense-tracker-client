@@ -11,11 +11,12 @@ import { Button } from '@mui/material';
 import axios from 'axios';
 import { toast } from 'react-toastify';
 import { Link, Links } from 'react-router-dom';
+import { baseUrl } from '../api';
 
 export default function ExpenseTable({allExpenses,fetchAllExpenses}) {
   const HandleDelete=async(expenseId)=>{
     try {
-      const res=await axios.delete(`http://localhost:5000/api/expense/delete/${expenseId}`);
+      const res=await axios.delete(`${baseUrl}/api/expense/delete/${expenseId}`);
       // console.log(res.data);
       
       if (res.data.success) {
